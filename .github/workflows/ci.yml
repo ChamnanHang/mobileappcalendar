@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # "Run workflow" on the Actions tab: rebuilds the Android APKs and the iOS
+  # simulator app from any branch without a code change. Artifacts expire
+  # after 14 days, so this is how to get a fresh build to install later.
+  workflow_dispatch:
 
 jobs:
   test:
