@@ -159,6 +159,26 @@ Web is the only target that runs on this machine as-is. For phones you'll need t
 
 Run `flutter doctor` to confirm what's missing.
 
+Material widgets come from `package:material_ui`, not `package:flutter/material.dart`, which
+Flutter deprecated in 3.47. CI builds with the latest stable Flutter, so this needs 3.47 or newer.
+
+### Without a local toolchain
+
+CI builds installable apps on every pull request and push to `main`. They can also be built on
+demand from the **Actions** tab: open **CI**, choose **Run workflow**, and pick a branch. Each run
+keeps its downloads for 14 days, listed under **Artifacts** at the bottom of the run page:
+
+- **noted-android** — `app-release.apk` to install on a phone (signed with a throwaway debug key,
+  so uninstall an earlier copy first).
+- **noted-ios-simulator** — `Runner-simulator.zip`. On a Mac with Xcode:
+  ```bash
+  unzip Runner-simulator.zip
+  open -a Simulator
+  xcrun simctl install booted Runner.app
+  xcrun simctl launch booted com.khmercalendar.noted
+  ```
+  A physical iPhone needs a signed build, which needs an Apple Developer account.
+
 ## Tests
 
 ```bash

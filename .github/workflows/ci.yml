@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # "Run workflow" on the Actions tab: rebuilds the Android APKs and the iOS
+  # simulator app from any branch without a code change. Artifacts expire
+  # after 14 days, so this is how to get a fresh build to install later.
+  workflow_dispatch:
 
 jobs:
   test:
@@ -38,10 +42,13 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
+      # 21, not 17: the lint bundled with AGP 9.3 calls List.removeLast(),
+      # which only exists from Java 21, and crashes on 17 during the release
+      # build's lintVital pass. The app itself still targets Java 17 bytecode.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
