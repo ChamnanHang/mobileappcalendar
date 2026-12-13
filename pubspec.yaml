@@ -61,11 +61,16 @@ dev_dependencies:
 flutter_launcher_icons:
   image_path: "assets/branding/app_icon.png"
   android: "ic_launcher"
-  adaptive_icon_background: "#7C5CFF"
+  # The app's own accent (AppColors.light.accent), not the retired aurora purple.
+  adaptive_icon_background: "#4F46E5"
   adaptive_icon_foreground: "assets/branding/app_icon_foreground.png"
   ios: true
   # The App Store rejects icons with an alpha channel.
   remove_alpha_ios: true
+  web:
+    generate: true
+    background_color: "#4F46E5"
+    theme_color: "#4F46E5"
 
 flutter:
 

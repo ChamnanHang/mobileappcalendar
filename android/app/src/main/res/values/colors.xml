@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#7C5CFF</color>
+    <color name="ic_launcher_background">#4F46E5</color>
     <!-- AppPalette.light.background. values-night/colors.xml overrides it with
          the dark background, so the splash and the window behind Flutter
          always match the theme the first frame will be drawn in. -->
