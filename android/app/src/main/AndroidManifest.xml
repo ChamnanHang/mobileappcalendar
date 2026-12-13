@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Required by the Google Mobile Ads SDK, which initialises itself at
+         startup even when ads are disabled. Flutter only adds this to the
+         debug/profile manifests, so a release build has to declare it. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Declared explicitly rather than left to arrive via manifest merge from
          the AdMob SDK, so it is visible when filling in Play's Data safety
          form: the app requests a banner and the SDK reads the advertising ID.
@@ -23,7 +28,7 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
-        android:label="Noted"
+        android:label="Khmer Calendar Noted"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/NormalTheme"

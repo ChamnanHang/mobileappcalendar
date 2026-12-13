@@ -58,8 +58,12 @@ android {
                 // Not upload-ready: Play rejects anything signed with the debug key.
                 signingConfigs.getByName("debug")
             }
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // Minification is off: with it enabled the release APK crashed on
+            // launch, while the identical Dart code ran fine on iOS (which does
+            // not use R8). Re-enable only alongside a device logcat proving the
+            // startup path survives shrinking.
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

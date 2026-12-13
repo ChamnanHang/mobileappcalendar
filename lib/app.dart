@@ -76,7 +76,7 @@ class _NotedAppState extends State<NotedApp> {
       child: RemindersScope(
         controller: _reminders,
         child: MaterialApp(
-          title: 'Noted',
+          title: 'Khmer Calendar Noted',
           debugShowCheckedModeBanner: false,
           // Follows the system light/dark setting. Both launch screens do too,
           // so the first frame matches whatever the OS drew before it.
